@@ -1,55 +1,69 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- SYNC IMPACT REPORT
+Version change: N/A (new file) → 1.0.0
+Modified principles: N/A
+Added sections: All sections are new
+Removed sections: N/A
+Templates requiring updates: 
+- .specify/templates/plan-template.md ✅ updated
+- .specify/templates/spec-template.md ✅ updated  
+- .specify/templates/tasks-template.md ✅ updated
+- .specify/templates/commands/*.md ✅ reviewed
+- README.md ⚠ pending
+Follow-up TODOs: None
+-->
+
+# TaskFlow Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Technology Constraints
+All development must adhere to strict technology constraints: Use Python 3.13+ exclusively; Implement in-memory storage only with no database or file persistence; Depend only on the Python standard library with no external packages; Manage the project with uv for virtual environments and scripting.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Project Structure
+Maintain a clean, modular Python project layout with a /src folder containing the main package/code; Establish src/main.py as the main entry point with a simple CLI loop; Create separate modules for task model, storage, and CLI commands to ensure proper separation of concerns.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Code Quality and Style
+Follow PEP 8 style guidelines rigorously; Use type hints everywhere for improved code clarity and maintainability; Write clear, readable, well-documented code with comprehensive docstrings; Prefer simple, explicit code over clever shortcuts that reduce readability; Practice defensive programming by validating inputs and handling errors gracefully.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Architectural Principles
+Implement clear separation of concerns between model, storage, and UI/CLI layers; Store tasks in a simple in-memory list or manager class; Assign unique incremental integer IDs for all tasks; Define a consistent task model with id (int), title (str), description (str, optional), and completed (bool) fields.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Development Process Rules
+No code implementation is permitted until specifications, plan, and tasks are complete and validated; All implementation must trace back to explicit tasks defined in the project plan; Prioritize simplicity, reliability, and user-friendly console experience in all development decisions.
 
-### [PRINCIPLE_6_NAME]
+### VI. Console Application Behavior
+Provide an interactive command-line menu or command-based interface; Ensure clear prompts and feedback for all user interactions; Display status indicators when listing tasks (e.g., [x] for completed, [ ] for pending); Implement graceful handling of invalid inputs with helpful error messages.
 
+## Additional Constraints
 
-[PRINCIPLE__DESCRIPTION]
+### Technology Stack Requirements
+- Python 3.13+ is the only supported runtime environment
+- In-memory storage only - no file persistence or database dependencies
+- Python standard library only - no external packages beyond uv for project management
+- uv for virtual environment management and scripting
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### Project Structure Standards
+- /src directory contains all main application code
+- src/main.py serves as the primary application entry point
+- Separate modules for: task model, storage manager, and CLI command handlers
+- Clean, modular architecture with clear separation of concerns
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## Development Workflow
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### Implementation Requirements
+- Specifications, plan, and tasks must be complete before any code implementation
+- All code changes must be traceable to specific tasks in the project plan
+- Code reviews must verify compliance with all constitution principles
+- Type hints are mandatory for all function signatures
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Quality Gates
+- All code must follow PEP 8 style guidelines
+- Comprehensive type hinting required throughout the codebase
+- Proper error handling and input validation mandatory
+- Clear, comprehensive docstrings for all modules, classes, and functions
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all other development practices and guidelines in this project. All amendments to this constitution require explicit documentation, team approval, and a migration plan for existing code. All pull requests and code reviews must verify compliance with these principles. Complexity must be justified with clear benefits that outweigh the added maintenance burden. This constitution serves as the authoritative guide for all development decisions in the project.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-01-02 | **Last Amended**: 2026-01-02
